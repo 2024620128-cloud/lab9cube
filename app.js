@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id); 
 let client, timer; 
 function sample() { 
-  return { temperature: Math.round(25 + Math.random()*20), 
+  return { temperature: 34, 
     voltage: +(4.8 + Math.random()*0.4).toFixed(2) }; 
 } 
 function display(data) { 
@@ -34,8 +34,8 @@ $('connect').onclick = () => {
       if (client !== c) return; 
       if (err) { $('status').textContent = 'Subscribe failed'; return; } 
       $('status').textContent = 'MQTT connected: ' + topic; 
-      const send = () => c.publish(topic, JSON.stringify(sample()));
-      send(); timer = setInterval(send, 2000); 
+      const send = () => c.publish(topic, JSON.stringify(sample())); 
+    send(); timer = setInterval(send, 2000); 
     }); 
   }); 
   c.on('message', (name, payload) => { 
@@ -54,4 +54,4 @@ $('connect').onclick = () => {
 $('simulate').onclick = () => { 
   stop(); $('status').textContent = 'LOCAL DEMO (no MQTT)'; 
   display(sample()); timer = setInterval(() => display(sample()), 2000); 
-}; 
+};
